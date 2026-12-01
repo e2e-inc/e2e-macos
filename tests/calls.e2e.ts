@@ -7,6 +7,8 @@ describe('calls', () => {
     await screen.getByTestId('chat-row-chat-alex').tap();
 
     await screen.getByRole('button', 'Voice call').tap();
+    // The call screen slides up from the bottom; wait until it's in place.
+    await expect(screen.getByTestId('end-call')).toBeVisible();
     await screen.getByTestId('end-call').tap();
 
     await expect(screen.getByTestId('call-status')).toContainText('Call ended');

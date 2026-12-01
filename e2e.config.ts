@@ -21,8 +21,8 @@ export default {
   targets: [
     {
       name: 'macos',
-      // Headed: the message and chat context menus, the Attach menu, and hover need the real pointer.
-      engine: desktop({ headed: true }),
+      // The message and chat context menus, the Attach menu, and hover need the real pointer.
+      engine: desktop({ physicalInput: true }),
       // Built by `npm run build:macos`.
       app: {
         appPath: 'build/DerivedData/Build/Products/Debug/e2e-macos.app',

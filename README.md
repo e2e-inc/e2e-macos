@@ -41,7 +41,7 @@ npm run test:e2e
 
 `chats` and `calls` use locators only, so they need no model. `messages` and `moments` are agentic tests: an agent does the step from a plain-language goal, and locator assertions check the outcome. They need `AI_GATEWAY_API_KEY` for the [Vercel AI Gateway](https://vercel.com/ai-gateway).
 
-The agent's context in `e2e.config.ts` tells it what the app calls things. The target runs headed, because the context menus, the Attach menu, and hover need the real pointer. Don't use the mouse or keyboard while the tests run.
+The agent's context in `e2e.config.ts` tells it what the app calls things. The tests use the real pointer and keyboard, so don't touch them while the tests run.
 
 The config launches the app with `-mockRandomIncoming NO`, so no unexpected messages arrive in the middle of a test.
 
