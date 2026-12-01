@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@e2e-dev/core": "^0.26.0",
+    "@e2e-dev/desktop": "^0.1.0",
+    "ai": "^7.0.0",
+    "e2e": "^0.26.0",
+    "zod": "^4.1.8"
+  },
+  "scripts": {
+    "build:macos": "xcodebuild -project e2e-macos.xcodeproj -scheme e2e-macos -configuration Debug -destination platform=macOS -derivedDataPath build/DerivedData PRODUCT_BUNDLE_IDENTIFIER=dev.e2e.macos build -quiet",
+    "pretest:e2e": "npm run build:macos",
+    "test:e2e": "e2e run"
+  }
+}
