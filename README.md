@@ -1,14 +1,34 @@
 # e2e-macos
 
-A messaging app for macOS, built with SwiftUI. There is no real server: a mock backend inside the app holds the contacts, chats, and messages, and seeds the same data on every launch.
+A messaging app for macOS, built with SwiftUI, tested end to end through the macOS accessibility tree with [e2e](https://www.npmjs.com/package/e2e).
 
 ![The chat with Alex Rivera open next to the chat list, with a shared PDF, a reply, and a voice message](docs/screenshot.png)
 
-## Run it
+## How it works
+
+- **App** (`e2e-macos/App/`): the entry point, the window, and the menu commands. ⌘N starts a chat, ⇧⌘N a group, ⌘1 to ⌘4 switch between Chats, Moments, Calls, and Settings, and ⌘, opens Settings.
+- **Mock backend** (`e2e-macos/Backend/`): holds the contacts, chats, and messages, and seeds the same data on every launch. There is no real server.
+- **State** (`e2e-macos/Models/`, `e2e-macos/Store/`): the data types, app state, navigation, and settings.
+- **Screens** (`e2e-macos/Views/`, `e2e-macos/Design/`): chats, conversation, chat info, Moments, calls, and settings, with the theme and shared components.
+
+The app has chats and groups with filters, Archived chats, and Saved messages; sending, replying to, forwarding, editing, and deleting messages, with emoji reactions; attachments (photos, camera, documents, location, contacts, and polls); Moments, with stories and streams you can follow; voice and video calls; and search across chats and messages.
+
+### Mock backend settings
+
+Contacts reply to your messages, and new messages arrive now and then. Change this in **Settings > Mock backend**, or with launch arguments:
+
+| Argument                 | Effect                                |
+| ------------------------ | ------------------------------------- |
+| `-mockAutoReplies NO`    | Contacts don't reply to your messages |
+| `-mockRandomIncoming NO` | No new messages arrive on their own   |
+
+The same settings page also sets the simulated network latency and can simulate being offline.
+
+## Getting started
 
 You need macOS 26.6 or newer and Xcode 27.
 
-```sh
+```bash
 npm install
 npm run build:macos
 open build/DerivedData/Build/Products/Debug/e2e-macos.app
@@ -16,69 +36,45 @@ open build/DerivedData/Build/Products/Debug/e2e-macos.app
 
 You can also open `e2e-macos.xcodeproj` in Xcode and run the `e2e-macos` scheme.
 
-## Test it
+### Permissions
 
-The end-to-end tests use [e2e](https://e2e.com) with the [desktop engine](https://e2e.com/docs/desktop). It launches the built app, drives it through the macOS accessibility tree, and quits it after each test.
+e2e drives the app through the [desktop engine](https://e2e.com/docs/desktop), so the app that starts it (your terminal, your IDE, or your CI agent) needs two permissions in **System Settings > Privacy & Security**: **Accessibility** to drive the app, and **Screen Recording** for screenshots. Check your setup with:
 
-The app that starts e2e needs two permissions in **System Settings > Privacy & Security**: **Accessibility** to drive the app, and **Screen Recording** for screenshots. That app is your terminal, your IDE, or your CI agent. Check your setup with:
-
-```sh
+```bash
 npx e2e doctor
 ```
 
-Then build the app and run the tests:
+## End-to-end tests
 
-```sh
+The tests launch the built app, drive it with the real pointer and keyboard, and quit it after each test, so don't touch them while the tests run. `chats` and `calls` use locators only, so they need no model. `messages` and `moments` are agentic tests: an agent does the step from a plain-language goal, and locator assertions check the outcome.
+
+| Test                                     | Expects                                                         |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| Shows the seeded chat list on launch     | Weekend Hiking and Alex Rivera in the chat list                 |
+| Opens the first chat on launch           | The first chat's messages, not "Pick a chat to start messaging" |
+| Finds a message by searching chats       | "I'll bring sandwiches" in the results, and Alex's chat hidden  |
+| Starts and ends a voice call from a chat | The call screen, then "Call ended"                              |
+| Sends a text message in a chat (agent)   | "Running ten minutes late" sent by you                          |
+| Follows a suggested stream (agent)       | Orbit Weekly followed, with no Follow button left               |
+
+The agent tests need a [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) key, `AI_GATEWAY_API_KEY`. The agent's context in `e2e.config.ts` tells it what the app calls things, and the config launches the app with `-mockRandomIncoming NO`, so no unexpected messages arrive in the middle of a test. To build the app and run the tests:
+
+```bash
 npm run test:e2e
 ```
 
-| File | Covers |
-| --- | --- |
-| `tests/chats.e2e.ts` | The seeded chat list, the first chat opening on launch, and searching messages |
-| `tests/calls.e2e.ts` | Starting and ending a voice call from a chat |
-| `tests/messages.e2e.ts` | Sending a text message |
-| `tests/moments.e2e.ts` | Following a suggested stream |
-
-`chats` and `calls` use locators only, so they need no model. `messages` and `moments` are agentic tests: an agent does the step from a plain-language goal, and locator assertions check the outcome. They need `AI_GATEWAY_API_KEY` for the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-
-The agent's context in `e2e.config.ts` tells it what the app calls things. The tests use the real pointer and keyboard, so don't touch them while the tests run.
-
-The config launches the app with `-mockRandomIncoming NO`, so no unexpected messages arrive in the middle of a test.
-
 Desktop support in e2e is experimental.
 
-## What's inside
+## Scripts
 
-- `e2e-macos/App/`: the app entry point, the window, and the menu commands.
-- `e2e-macos/Backend/`: the mock backend and its seed data.
-- `e2e-macos/Models/`: contacts, chats, messages, and the other data types.
-- `e2e-macos/Store/`: app state, navigation, and settings.
-- `e2e-macos/Views/`: the screens: chats, conversation, chat info, Moments, calls, and settings.
-- `e2e-macos/Design/`: theme, shared components, formatters, and generated artwork.
-- `tests/`: the e2e tests. `tests/support.ts` has a helper that pastes a query into a search field.
+| Command               | Description                     |
+| --------------------- | ------------------------------- |
+| `npm run build:macos` | Build the app with `xcodebuild` |
+| `npm run test:e2e`    | Build the app and run e2e tests |
 
-## Features
-
-- Chats and groups, with filters (All, Unread, Favorites, Groups), Archived chats, and Saved messages
-- Sending, replying to, forwarding, editing, and deleting messages, with emoji reactions
-- Attachments: photos, camera, documents, location, contacts, and polls
-- Chat actions: pin, mute, mark as read or unread, add to favorites, archive, clear, and delete
-- Moments, with stories and streams you can follow and react to
-- Voice and video calls, and a call history
-- Search across chats and messages
-- Keyboard shortcuts: ⌘N for a new chat, ⇧⌘N for a new group, ⌘1 to ⌘4 to switch between Chats, Moments, Calls, and Settings, and ⌘, for Settings
-
-## Mock backend settings
-
-Contacts reply to your messages, and new messages arrive now and then. Change this in **Settings > Mock backend**, or with launch arguments:
-
-| Argument | Effect |
-| --- | --- |
-| `-mockAutoReplies NO` | Contacts don't reply to your messages |
-| `-mockRandomIncoming NO` | No new messages arrive on their own |
-
-The same settings page also sets the simulated network latency and can simulate being offline.
-
-## License
-
-[MIT](LICENSE)
+<a href="https://e2e.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/e2e-logo-white.png">
+    <img src="docs/e2e-logo-black.png" alt="e2e" width="160">
+  </picture>
+</a>
