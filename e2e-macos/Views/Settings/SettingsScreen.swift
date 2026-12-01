@@ -60,7 +60,7 @@ struct SettingsScreen: View {
                 }
             }
             Section {
-                ShareLink(item: URL(string: "https://wha2at.app")!, message: Text("Let's chat on wha2at! It's a fast, simple and secure app we can use to message and call each other for free.")) {
+                ShareLink(item: URL(string: "https://example.com")!, message: Text("Let's chat on e2e-macos! It's a fast, simple and secure app we can use to message and call each other for free.")) {
                     HStack(spacing: 12) {
                         SettingsIcon(symbol: "heart.fill", tint: Color(hex: 0xF15C6D))
                         Text("Tell a friend")
@@ -74,7 +74,7 @@ struct SettingsScreen: View {
                     Text("e2e")
                         .font(.system(.headline, design: .rounded).weight(.heavy))
                         .foregroundStyle(Theme.brand)
-                    Text("wha2at 1.0 (1)")
+                    Text("e2e-macos 1.0 (1)")
                         .font(.caption2)
                 }
                 .frame(maxWidth: .infinity)
@@ -173,7 +173,7 @@ struct ProfileEditorView: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var showQR = false
 
-    private let aboutSuggestions = ["Available", "Busy", "At work", "In a meeting", "Battery about to die", "Can't talk, wha2at only", "Shipping with e2e ✨", "Sleeping 😴"]
+    private let aboutSuggestions = ["Available", "Busy", "At work", "In a meeting", "Battery about to die", "Can't talk, e2e-macos only", "Shipping with e2e ✨", "Sleeping 😴"]
 
     var body: some View {
         @Bindable var settings = settings
@@ -216,7 +216,7 @@ struct ProfileEditorView: View {
             } header: {
                 Text("Name")
             } footer: {
-                Text("This is not your username or PIN. This name will be visible to your wha2at contacts.")
+                Text("This is not your username or PIN. This name will be visible to your e2e-macos contacts.")
             }
             Section("About") {
                 TextField("About", text: $settings.about)
@@ -340,7 +340,7 @@ struct PrivacySettings: View {
                 Toggle("App lock", isOn: $settings.appLock)
                 Toggle("Silence unknown callers", isOn: $settings.silenceUnknownCallers)
             } footer: {
-                Text("Require Face ID or Touch ID to unlock wha2at.")
+                Text("Require Face ID or Touch ID to unlock e2e-macos.")
             }
         }
         .formStyle(.grouped)
@@ -480,7 +480,7 @@ struct StorageSettings: View {
                     }
                     .frame(height: 10)
                     HStack(spacing: 14) {
-                        Label("wha2at", systemImage: "circle.fill").foregroundStyle(Theme.brand)
+                        Label("e2e-macos", systemImage: "circle.fill").foregroundStyle(Theme.brand)
                         Label("Apps", systemImage: "circle.fill").foregroundStyle(.orange)
                     }
                     .font(.caption)
@@ -535,7 +535,7 @@ struct LinkedDevicesSettings: View {
                             .offset(y: 12)
                     }
                     .foregroundStyle(Theme.brand)
-                    Text("Use wha2at on other devices")
+                    Text("Use e2e-macos on other devices")
                         .font(.headline)
                     Button("Link a device") { showQR = true }
                         .buttonStyle(.glassProminent)
@@ -585,7 +585,7 @@ struct MockBackendSettings: View {
         Form {
             Section {
                 Label {
-                    Text("wha2at runs on a fully mocked backend: delivery receipts, typing indicators, replies, presence, calls and status views are simulated on-device.")
+                    Text("e2e-macos runs on a fully mocked backend: delivery receipts, typing indicators, replies, presence, calls and status views are simulated on-device.")
                         .font(.subheadline)
                 } icon: {
                     Image(systemName: "server.rack").foregroundStyle(Theme.brand)
@@ -632,15 +632,15 @@ struct HelpSettings: View {
     var body: some View {
         Form {
             Section {
-                Button("Help Center") { store.showToast("questionmark.circle.fill", "Opening help.wha2at.app") }
+                Button("Help Center") { store.showToast("questionmark.circle.fill", "Opening help.example.com") }
                 Button("Contact us") { store.showToast("envelope.fill", "Support ticket created") }
                 Button("Terms and Privacy Policy") { store.showToast("doc.text.fill", "Opening terms") }
                 Button("Stream reports") { store.showToast("flag.fill", "No reports") }
             }
             Section {
                 VStack(spacing: 8) {
-                    Wha2atLogo(size: 64)
-                    Text("wha2at").font(.title3.weight(.bold))
+                    AppLogo(size: 64)
+                    Text("e2e-macos").font(.title3.weight(.bold))
                     Text("Version 1.0 (1)").font(.caption).foregroundStyle(.secondary)
                     Text("© 2026 e2e Inc.").font(.caption2).foregroundStyle(.secondary)
                 }
@@ -663,7 +663,7 @@ struct QRCodeSheet: View {
                 VStack(spacing: 14) {
                     MyAvatar(size: 64)
                     Text(settings.profileName).font(.title3.weight(.semibold))
-                    Text("wha2at contact").font(.caption).foregroundStyle(.secondary)
+                    Text("e2e-macos contact").font(.caption).foregroundStyle(.secondary)
                     QRCodeView(seed: UInt64(abs(settings.phone.hashValue % 100_000)))
                         .frame(width: 220, height: 220)
                         .padding(14)
@@ -671,7 +671,7 @@ struct QRCodeSheet: View {
                 }
                 .padding(24)
                 .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(Theme.surface))
-                Text(scanning ? "Open wha2at on your other device and point this phone at the screen to link it." : "Your QR code is private. If you share it with someone, they can scan it with their wha2at camera to add you as a contact.")
+                Text(scanning ? "Open e2e-macos on your other device and point this phone at the screen to link it." : "Your QR code is private. If you share it with someone, they can scan it with their e2e-macos camera to add you as a contact.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -721,7 +721,7 @@ struct QRCodeView: View {
             }
         }
         .overlay {
-            Wha2atLogo(size: 44)
+            AppLogo(size: 44)
         }
         .accessibilityLabel("QR code")
     }

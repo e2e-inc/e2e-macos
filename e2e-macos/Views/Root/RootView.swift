@@ -284,7 +284,7 @@ struct SidebarView: View {
                     .tag(SidebarItem.settings)
             }
         }
-        .navigationTitle("wha2at")
+        .navigationTitle("e2e-macos")
         .safeAreaInset(edge: .bottom) {
             Button {
                 router.sidebarItem = .settings
@@ -338,8 +338,8 @@ struct SidebarRow: View {
     }
 }
 
-/// wha2at's mark: two interlocking rings on a graphite squircle.
-struct Wha2atLogo: View {
+/// The app mark: two interlocking rings on a graphite squircle.
+struct AppLogo: View {
     var size: CGFloat = 64
 
     var body: some View {
@@ -357,7 +357,7 @@ struct Wha2atLogo: View {
         }
         .frame(width: size, height: size)
         .overlay(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous).stroke(Theme.hairline, lineWidth: 1))
-        .accessibilityLabel("wha2at")
+        .accessibilityLabel("e2e-macos")
     }
 }
 

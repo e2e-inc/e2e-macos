@@ -298,7 +298,7 @@ enum ReplyBrain {
     }
 
     private static func businessReply(for text: String) -> String {
-        "Thanks for reaching out to wha2at Support 💚 Your message has been received and is end-to-end encrypted. A team member will reply shortly. Meanwhile, check out our Help Center: https://wha2at.app/help"
+        "Thanks for reaching out to e2e-macos Support 💚 Your message has been received and is end-to-end encrypted. A team member will reply shortly. Meanwhile, check out our Help Center: https://example.com/help"
     }
 
     static func ambient(from contact: Contact, in chat: Chat) -> MessageContent {

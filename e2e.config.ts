@@ -9,7 +9,7 @@ export default {
       model: gateway('openai/gpt-6-luna-fast'),
       system: 'You are a thorough QA agent. Verify every outcome.',
       context: [
-        'wha2at is a WhatsApp-style messenger for macOS, signed in as Kacper, backed by a mock backend seeded with the same contacts and chats on every launch.',
+        'e2e-macos is a messaging app for macOS, signed in as Kacper, backed by a mock backend seeded with the same contacts and chats on every launch.',
         'The left sidebar switches sections: Chats, Archived, Saved (saved messages), Moments (stories and streams), Calls, and Settings.',
         'In Chats, the middle column lists chats with filter buttons (All, Unread, Favorites, Groups); the open conversation fills the right column, with a Message field and a send button at the bottom.',
         'Right-click a message for its actions: emoji reactions, Reply, Forward, Copy, Save, Edit, Info, Delete for me, Delete for everyone. Right-click a chat row for Pin, Mark as read or unread, Mute, Favorites, Archive, Clear chat, Delete chat.',

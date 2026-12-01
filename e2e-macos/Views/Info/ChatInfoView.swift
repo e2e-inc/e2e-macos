@@ -30,7 +30,7 @@ struct ChatInfoView: View {
                 case .clear: Button("Clear chat", role: .destructive) { store.clearChat(chatID) }
                 case .delete: Button("Delete chat", role: .destructive) { store.deleteChat(chatID) }
                 case .leave: Button("Exit group", role: .destructive) { store.leaveGroup(chatID) }
-                case .report: Button("Report", role: .destructive) { store.showToast("exclamationmark.bubble.fill", "Report sent. Thanks for keeping wha2at safe.") }
+                case .report: Button("Report", role: .destructive) { store.showToast("exclamationmark.bubble.fill", "Report sent. Thanks for keeping e2e-macos safe.") }
                 }
                 Button("Cancel", role: .cancel) {}
             }
@@ -210,7 +210,7 @@ struct ChatInfoView: View {
                         }
                         .buttonStyle(.plain)
                         Button {
-                            Platform.copyToPasteboard("https://chat.wha2at.app/\(chatID)")
+                            Platform.copyToPasteboard("https://chat.example.com/\(chatID)")
                             store.showToast("link", "Invite link copied")
                         } label: {
                             Label("Invite via link", systemImage: "link")

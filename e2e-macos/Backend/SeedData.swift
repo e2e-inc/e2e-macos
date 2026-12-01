@@ -31,7 +31,7 @@ struct SeedData {
     static func make() -> SeedData {
         let me = Me.id
         let contacts: [Contact] = [
-            Contact(id: "team", name: "wha2at Team", phone: "+1 555 0100", about: "Official account · Tips & updates", paletteIndex: 10, isOnline: false, isBusiness: true, isVerified: true, persona: .business),
+            Contact(id: "team", name: "e2e-macos Team", phone: "+1 555 0100", about: "Official account · Tips & updates", paletteIndex: 10, isOnline: false, isBusiness: true, isVerified: true, persona: .business),
             Contact(id: "mom", name: "Mom", phone: "+48 601 222 333", about: "Family first ❤️", paletteIndex: 3, isOnline: true, persona: .family),
             Contact(id: "alex", name: "Alex Rivera", phone: "+1 415 555 0142", about: "Building things on the internet", paletteIndex: 4, isOnline: true, persona: .colleague),
             Contact(id: "priya", name: "Priya Sharma", phone: "+44 7700 900123", about: "Coffee, code, climbing ☕️🧗‍♀️", paletteIndex: 9, lastSeen: minutesAgo(25), persona: .hiker),
@@ -115,7 +115,7 @@ struct SeedData {
 
         let chloe = Chat(id: "chat-chloe", kind: .direct, participantIDs: ["chloe"], isFavorite: true, messages: [
             msg("chloe", day(6, 9, 0), "Can you send me the Figma link for the liquid glass explorations?"),
-            msg(me, day(6, 9, 20), "Here you go: https://figma.com/file/wha2at-glass"),
+            msg(me, day(6, 9, 20), "Here you go: https://figma.com/file/e2e-macos-glass"),
             msg("chloe", day(6, 9, 22), "Merci ✨"),
             msg("chloe", day(1, 16, 40), "The new chat bubbles look _so_ good"),
             msg(me, day(1, 16, 41), "Right?? The glass composer is my favourite part", edited: true),
@@ -123,8 +123,8 @@ struct SeedData {
 
         let team = Chat(id: "chat-team", kind: .direct, participantIDs: ["team"], isArchived: false, messages: [
             content("team", day(7, 10, 0), .system("Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.")),
-            msg("team", day(7, 10, 0), "Welcome to *wha2at* 💜\n\nHere are a few things to try:\n• Long-press a message to react, reply or forward\n• Tap the 📎 to share photos, documents, polls and more\n• Hold the mic to record a voice message\n• Check *Moments* for stories and streams"),
-            msg("team", day(7, 10, 1), "Need help? Visit https://wha2at.app/help"),
+            msg("team", day(7, 10, 0), "Welcome to *e2e-macos* 💜\n\nHere are a few things to try:\n• Long-press a message to react, reply or forward\n• Tap the 📎 to share photos, documents, polls and more\n• Hold the mic to record a voice message\n• Check *Moments* for stories and streams"),
+            msg("team", day(7, 10, 1), "Need help? Visit https://example.com/help"),
         ])
 
         var hannah = Chat(id: "chat-hannah", kind: .direct, participantIDs: ["hannah"], messages: [

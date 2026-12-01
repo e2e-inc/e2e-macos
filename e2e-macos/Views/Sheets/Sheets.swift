@@ -149,7 +149,7 @@ struct NewChatSheet: View {
                     }
                 }
                 Section {
-                    Text("People on wha2at")
+                    Text("People on e2e-macos")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
@@ -208,7 +208,7 @@ struct NewContactView: View {
                     #endif
             } footer: {
                 if isValid {
-                    Label("This phone number is on wha2at.", systemImage: "checkmark.circle.fill")
+                    Label("This phone number is on e2e-macos.", systemImage: "checkmark.circle.fill")
                         .foregroundStyle(Theme.brand)
                 }
             }
@@ -924,7 +924,7 @@ struct NewCallSheet: View {
             List {
                 Section {
                     Button {
-                        Platform.copyToPasteboard("https://call.wha2at.app/\(UUID().uuidString.prefix(10).lowercased())")
+                        Platform.copyToPasteboard("https://call.example.com/\(UUID().uuidString.prefix(10).lowercased())")
                         store.showToast("link", "Call link copied")
                         dismiss()
                     } label: {

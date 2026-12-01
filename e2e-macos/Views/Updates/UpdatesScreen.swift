@@ -404,7 +404,7 @@ struct ChannelView: View {
                     }
                     .disabled(!channel.isFollowing)
                     Button {
-                        Platform.copyToPasteboard("https://wha2at.app/stream/\(channel.handle)")
+                        Platform.copyToPasteboard("https://example.com/stream/\(channel.handle)")
                         store.showToast("link", "Stream link copied")
                     } label: {
                         Label("Share stream", systemImage: "square.and.arrow.up")

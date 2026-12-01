@@ -42,7 +42,7 @@ extension Image {
     }
 }
 
-/// wha2at's look: a black canvas, graphite surfaces, white emphasis and a single amber accent.
+/// The app's look: a black canvas, graphite surfaces, white emphasis and a single amber accent.
 /// Color comes from people's photos and stories; the chrome stays neutral so Liquid Glass reads cleanly.
 enum Theme {
     static let accent = Color(hex: 0xFFA930)

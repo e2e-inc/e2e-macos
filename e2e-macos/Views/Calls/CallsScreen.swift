@@ -276,7 +276,7 @@ struct CallsDetailView: View {
             ContentUnavailableView {
                 Label("Calls", systemImage: "phone")
             } description: {
-                Text("Make end-to-end encrypted voice and video calls to anyone on wha2at.")
+                Text("Make end-to-end encrypted voice and video calls to anyone on e2e-macos.")
             } actions: {
                 Button("Start a new call", systemImage: "phone.badge.plus") { router.sheet = .newCall }
                     .buttonStyle(.glassProminent)

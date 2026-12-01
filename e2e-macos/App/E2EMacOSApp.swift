@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct Wha2atApp: App {
+struct E2EMacOSApp: App {
     @State private var settings: AppSettings
     @State private var router: Router
     @State private var store: ChatStore
@@ -15,7 +15,7 @@ struct Wha2atApp: App {
     }
 
     var body: some Scene {
-        WindowGroup("wha2at") {
+        WindowGroup("e2e-macos") {
             RootView()
                 .environment(store)
                 .environment(router)

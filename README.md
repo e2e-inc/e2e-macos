@@ -1,6 +1,6 @@
 # e2e-macos
 
-wha2at, a WhatsApp-style messenger for macOS built with SwiftUI. There is no real server: a mock backend inside the app holds the contacts, chats, and messages, and seeds the same data on every launch.
+A messaging app for macOS, built with SwiftUI. There is no real server: a mock backend inside the app holds the contacts, chats, and messages, and seeds the same data on every launch.
 
 ![The chat with Alex Rivera open next to the chat list, with a shared PDF, a reply, and a voice message](docs/screenshot.png)
 

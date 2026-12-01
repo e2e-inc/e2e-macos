@@ -628,7 +628,7 @@ struct EncryptionNotice: View {
         HStack(spacing: 8) {
             Image(systemName: "lock.shield.fill")
                 .foregroundStyle(Theme.accent)
-            Text(isGroup ? "This group is end-to-end encrypted. Nobody outside it, not even wha2at, can read along." : "End-to-end encrypted. Nobody outside this chat, not even wha2at, can read along.")
+            Text(isGroup ? "This group is end-to-end encrypted. Nobody outside it can read along." : "End-to-end encrypted. Nobody outside this chat can read along.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.leading)
         }
